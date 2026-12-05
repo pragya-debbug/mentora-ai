@@ -2,6 +2,14 @@
 
 **An AI-powered learning companion that helps students understand concepts through guided practice rather than simply giving away answers.**
 
+
+## 🌐 Live Demo
+
+**Try MENTORA AI:** [Launch the Live Application](https://mentora-ai-beta.vercel.app/)
+
+Experience AI-powered guided learning and discover how MENTORA helps students understand concepts instead of simply receiving answers.
+
+
 ## 💡 The Problem
 Traditional AI tutors often reveal answers too quickly, encouraging passive learning instead of genuine understanding.
 

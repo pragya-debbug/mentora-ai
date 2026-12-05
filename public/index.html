@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MENTORA — AI Learning Companion</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-icon">M</span>
+      <div>
+        <h2>MENTORA</h2>
+        <small>AI LEARNING COMPANION</small>
+      </div>
+    </div>
+    <span class="status"><span></span> AI Tutor Online</span>
+  </header>
+
+  <main class="layout">
+
+    <section class="left-panel">
+      <div class="eyebrow">YOUR LEARNING SPACE</div>
+      <h1>Learn by thinking.<br><span>Grow by understanding.</span></h1>
+      <p class="description">
+        Your personal AI tutor helps you discover answers,
+        one thought at a time.
+      </p>
+
+      <div class="problem-card">
+        <div class="card-heading">
+          <span>YOUR PRACTICE PROBLEM</span>
+          <span class="difficulty">DSA · BEGINNER</span>
+        </div>
+
+        <h3>Binary Search</h3>
+        <p>Find the target element in this sorted array.</p>
+
+        <div class="array-box">
+          <div class="array-item">3</div>
+          <div class="array-item">8</div>
+          <div class="array-item">12</div>
+          <div class="array-item">17</div>
+          <div class="array-item">23</div>
+          <div class="array-item target">31</div>
+          <div class="array-item">38</div>
+          <div class="array-item">42</div>
+          <div class="array-item">56</div>
+        </div>
+
+        <div class="target-box">
+          <span>YOUR TARGET</span>
+          <strong>31</strong>
+        </div>
+
+        <div class="objective">
+          <strong>Learning objective</strong>
+          <p>
+            Explain how Binary Search works, trace
+            the search boundaries and identify the
+            target's index.
+          </p>
+        </div>
+      </div>
+
+      <div class="rules-card">
+        <h3>Session limits</h3>
+        <div><span>Learner turns</span><strong id="turnCount">0 / 3</strong></div>
+        <div><span>Hints used</span><strong id="hintCount">0 / 2</strong></div>
+        <div><span>Clarifications</span><strong id="clarificationCount">0 / 1</strong></div>
+      </div>
+    </section>
+
+    <section class="chat-panel">
+      <div class="chat-header">
+        <div class="avatar">M</div>
+        <div>
+          <h3>Meet your AI Tutor</h3>
+          <p>MENTORA · Here to guide you</p>
+        </div>
+      </div>
+
+      <div id="chatMessages" class="chat-messages" aria-live="polite">
+        <div class="message tutor">
+          <div class="message-name">MENTORA</div>
+          <div class="bubble">
+            Welcome! Let's solve this together.
+
+            You have a sorted array and a target value of 31.
+            Instead of giving you the answer, I'll help you
+            discover the solution yourself.
+
+            Start by explaining how you would approach
+            this problem.
+          </div>
+        </div>
+      </div>
+
+      <div id="summary" class="summary hidden">
+        <h3>Your learning summary</h3>
+        <strong id="understandingLabel"></strong>
+        <p id="evidence"></p>
+        <div class="next-step">
+          <strong>Your next step</strong>
+          <p id="nextStep"></p>
+        </div>
+        <button id="newRun" class="secondary-btn">Start New Run ↻</button>
+      </div>
+
+      <div class="chat-controls">
+        <textarea
+          id="userInput"
+          placeholder="Explain your thinking here..."
+          rows="3"
+        ></textarea>
+
+        <div class="control-row">
+          <span id="turnMessage">Your first attempt starts here.</span>
+          <button id="sendBtn">Send ↑</button>
+        </div>
+
+        <button id="solutionBtn" class="solution-btn">
+          Show Solution
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

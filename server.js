@@ -306,8 +306,15 @@ Return the required JSON classification and brief feedback.
   }
 });
 
-const PORT = process.env.PORT || 3000;
 
-app.listen(PORT, () => {
-  console.log(`MENTORA server running on port ${PORT}`);
-});
+module.exports = app;
+
+// Start the server locally, but let Vercel handle it in deployment.
+if (require.main === module) {
+  const PORT = process.env.PORT || 3000;
+
+  app.listen(PORT, () => {
+    console.log(`MENTORA server running on port ${PORT}`);
+  });
+}
+

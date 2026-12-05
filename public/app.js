@@ -1,9 +1,26 @@
-
 const chat = document.getElementById("chatMessages");
 const input = document.getElementById("userInput");
 const sendBtn = document.getElementById("sendBtn");
 const solutionBtn = document.getElementById("solutionBtn");
 const newRunBtn = document.getElementById("newRun");
+const headerNewRunBtn = document.getElementById("headerNewRun");
+const turnMessage = document.getElementById("turnMessage");
+const summaryEl = document.getElementById("summary");
+
+const WELCOME_MESSAGE =
+  "Welcome to MENTORA! Let's practise Binary Search together.\n\nWalk through the complete trace to find 31 in the sorted array (initial low/high, each mid index and value, how the boundaries update, and the final index).";
+
+const RESET_WELCOME_MESSAGE =
+  "Welcome back! Let's practise Binary Search again. Share your complete step-by-step trace to find 31 and state its final index.";
+
+const ACTION_BADGES = {
+  hint1: { label: "Hint 1 of 2", variant: "hint" },
+  hint2: { label: "Hint 2 of 2", variant: "hint" },
+  clarification: { label: "Clarification", variant: "clarification" },
+  redirect: { label: "Redirect", variant: "redirect" },
+  solution: { label: "Reference Solution", variant: "solution" },
+  summary: { label: "Complete", variant: "summary" }
+};
 
 let sessionToken = null;
 let turn = 0;
@@ -12,19 +29,33 @@ let clarificationsUsed = 0;
 let finished = false;
 let waiting = false;
 
-function addMessage(text, type) {
+function addMessage(text, type, badge = null) {
   const message = document.createElement("div");
   message.className = `message ${type}`;
+  if (type === "error") {
+    message.setAttribute("role", "alert");
+  }
+
+  const header = document.createElement("div");
+  header.className = "message-meta";
 
   const name = document.createElement("div");
   name.className = "message-name";
-  name.textContent = type === "tutor" ? "MENTORA" : "YOU";
+  name.textContent = type === "learner" ? "YOU" : "MENTORA";
+  header.appendChild(name);
+
+  if (badge && badge.label) {
+    const tag = document.createElement("span");
+    tag.className = `message-badge message-badge--${badge.variant}`;
+    tag.textContent = badge.label;
+    header.appendChild(tag);
+  }
 
   const bubble = document.createElement("div");
   bubble.className = "bubble";
   bubble.textContent = text;
 
-  message.append(name, bubble);
+  message.append(header, bubble);
   chat.appendChild(message);
   chat.scrollTop = chat.scrollHeight;
 }
@@ -50,6 +81,13 @@ function updateFromResponse(result) {
   updateCounters();
 }
 
+function setControlsBusy(isBusy) {
+  waiting = isBusy;
+  sendBtn.disabled = isBusy || finished;
+  solutionBtn.disabled = isBusy || finished;
+  sendBtn.setAttribute("aria-busy", String(isBusy));
+}
+
 function finishSession(result) {
   if (finished) return;
 
@@ -60,37 +98,65 @@ function finishSession(result) {
     result.evidence || "Your learning session has ended.";
 
   document.getElementById("nextStep").textContent =
-    result.nextStep || "Practise tracing Binary Search again.";
+    result.nextStep ||
+    "Practise tracing or implementing Binary Search in your preferred language.";
 
-  document.getElementById("summary").classList.remove("hidden");
+  summaryEl.classList.remove("hidden");
 
   finished = true;
+  setControlsBusy(false);
+  input.disabled = true;
+
+  turnMessage.textContent =
+    "Session completed. Start a new run to practise again.";
+}
+
+function resetRun(greeting = RESET_WELCOME_MESSAGE) {
+  sessionToken = null;
+  turn = 0;
+  hintsUsed = 0;
+  clarificationsUsed = 0;
+  finished = false;
   waiting = false;
 
-  input.disabled = true;
-  sendBtn.disabled = true;
-  solutionBtn.disabled = true;
+  chat.innerHTML = "";
+  addMessage(greeting, "tutor");
 
-  document.getElementById("turnMessage").textContent =
-    "Session completed. Start a new run to practise again.";
+  input.value = "";
+  input.disabled = false;
+  setControlsBusy(false);
+
+  summaryEl.classList.add("hidden");
+  turnMessage.textContent = "Your first attempt starts here.";
+
+  updateCounters();
+  input.focus();
+}
+
+async function parseJsonSafe(response) {
+  const raw = await response.text();
+  if (!raw) return {};
+
+  try {
+    return JSON.parse(raw);
+  } catch {
+    return null;
+  }
 }
 
 async function submitAnswer(message, showSolution = false) {
   if (finished || waiting) return;
   if (!showSolution && !message.trim()) return;
 
-  waiting = true;
-  sendBtn.disabled = true;
-  solutionBtn.disabled = true;
+  setControlsBusy(true);
 
   if (!showSolution) {
     addMessage(message, "learner");
     input.value = "";
-
-    document.getElementById("turnMessage").textContent =
-      "MENTORA is thinking...";
+    turnMessage.textContent = "MENTORA is thinking...";
   } else {
     addMessage("Show Solution", "learner");
+    turnMessage.textContent = "Loading reference solution...";
   }
 
   try {
@@ -106,7 +172,11 @@ async function submitAnswer(message, showSolution = false) {
       })
     });
 
-    const result = await response.json();
+    const result = await parseJsonSafe(response);
+
+    if (!result) {
+      throw new Error("The server returned an unexpected response. Please retry.");
+    }
 
     if (!response.ok) {
       throw new Error(result.error || "AI request failed.");
@@ -115,7 +185,7 @@ async function submitAnswer(message, showSolution = false) {
     updateFromResponse(result);
 
     if (result.message) {
-      addMessage(result.message, "tutor");
+      addMessage(result.message, "tutor", ACTION_BADGES[result.action] || null);
     }
 
     if (
@@ -126,23 +196,18 @@ async function submitAnswer(message, showSolution = false) {
       return;
     }
 
-    waiting = false;
+    setControlsBusy(false);
 
-    sendBtn.disabled = false;
-    solutionBtn.disabled = false;
-
-    document.getElementById("turnMessage").textContent =
-      `${Math.max(0, 3 - turn)} learner turns remaining.`;
-
+    const remaining = Math.max(0, 3 - turn);
+    turnMessage.textContent =
+      remaining === 1
+        ? "1 learner turn remaining."
+        : `${remaining} learner turns remaining.`;
   } catch (error) {
-    addMessage(error.message, "tutor");
+    addMessage(error.message, "error", { label: "Error", variant: "error" });
 
-    waiting = false;
-    sendBtn.disabled = false;
-    solutionBtn.disabled = false;
-
-    document.getElementById("turnMessage").textContent =
-      "Request failed. Please retry.";
+    setControlsBusy(false);
+    turnMessage.textContent = "Request failed. Please retry or start a new run.";
   }
 }
 
@@ -162,36 +227,12 @@ solutionBtn.addEventListener("click", () => {
 });
 
 newRunBtn.addEventListener("click", () => {
-  sessionToken = null;
-
-  turn = 0;
-  hintsUsed = 0;
-  clarificationsUsed = 0;
-  finished = false;
-  waiting = false;
-
-  chat.innerHTML = "";
-
-  addMessage(
-    "Welcome back! Let's practise Binary Search again. Explain how you would find 31 in the sorted array.",
-    "tutor"
-  );
-
-  input.disabled = false;
-  sendBtn.disabled = false;
-  solutionBtn.disabled = false;
-
-  document.getElementById("summary").classList.add("hidden");
-
-  document.getElementById("turnMessage").textContent =
-    "Your first attempt starts here.";
-
-  updateCounters();
+  resetRun(RESET_WELCOME_MESSAGE);
 });
 
-addMessage(
-  "Welcome to MENTORA! Let's practise Binary Search. How would you find 31 in the sorted array?",
-  "tutor"
-);
+headerNewRunBtn.addEventListener("click", () => {
+  resetRun(RESET_WELCOME_MESSAGE);
+});
 
+addMessage(WELCOME_MESSAGE, "tutor");
 updateCounters();

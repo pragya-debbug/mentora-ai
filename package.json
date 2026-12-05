@@ -5,7 +5,8 @@
   "description": "An AI-powered learning companion that teaches through guided practice.",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "test": "node --test"
   },
   "keywords": [
     "AI",

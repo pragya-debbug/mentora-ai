@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,20 +10,20 @@
 
   <header class="topbar">
     <div class="brand">
-      <span class="brand-icon">M</span>
+      <span class="brand-icon" aria-hidden="true">M</span>
       <div>
-        <h2>MENTORA</h2>
+        <span class="brand-name">MENTORA</span>
         <small>AI LEARNING COMPANION</small>
       </div>
     </div>
-    <span class="status"><span></span> AI Tutor Online</span>
+    <span class="status"><span aria-hidden="true"></span>AI Tutor Online</span>
   </header>
 
   <main class="layout">
 
-    <section class="left-panel">
+    <section class="left-panel" aria-labelledby="heroHeading">
       <div class="eyebrow">YOUR LEARNING SPACE</div>
-      <h1>Learn by thinking.<br><span>Grow by understanding.</span></h1>
+      <h1 id="heroHeading">Learn by thinking.<br><span>Grow by understanding.</span></h1>
       <p class="description">
         Your personal AI tutor helps you discover answers,
         one thought at a time.
@@ -36,19 +35,46 @@
           <span class="difficulty">DSA · BEGINNER</span>
         </div>
 
-        <h3>Binary Search</h3>
-        <p>Find the target element in this sorted array.</p>
+        <h2>Binary Search</h2>
+        <p>Find the target element in this sorted zero-indexed array.</p>
 
-        <div class="array-box">
-          <div class="array-item">3</div>
-          <div class="array-item">8</div>
-          <div class="array-item">12</div>
-          <div class="array-item">17</div>
-          <div class="array-item">23</div>
-          <div class="array-item target">31</div>
-          <div class="array-item">38</div>
-          <div class="array-item">42</div>
-          <div class="array-item">56</div>
+        <div class="array-box" role="list" aria-label="Sorted array of 9 numbers">
+          <div class="array-item" role="listitem" aria-label="Index 0, value 3">
+            <span class="array-index" aria-hidden="true">0</span>
+            <span class="array-val">3</span>
+          </div>
+          <div class="array-item" role="listitem" aria-label="Index 1, value 8">
+            <span class="array-index" aria-hidden="true">1</span>
+            <span class="array-val">8</span>
+          </div>
+          <div class="array-item" role="listitem" aria-label="Index 2, value 12">
+            <span class="array-index" aria-hidden="true">2</span>
+            <span class="array-val">12</span>
+          </div>
+          <div class="array-item" role="listitem" aria-label="Index 3, value 17">
+            <span class="array-index" aria-hidden="true">3</span>
+            <span class="array-val">17</span>
+          </div>
+          <div class="array-item" role="listitem" aria-label="Index 4, value 23">
+            <span class="array-index" aria-hidden="true">4</span>
+            <span class="array-val">23</span>
+          </div>
+          <div class="array-item target" role="listitem" aria-label="Index 5, value 31, target">
+            <span class="array-index" aria-hidden="true">5</span>
+            <span class="array-val">31</span>
+          </div>
+          <div class="array-item" role="listitem" aria-label="Index 6, value 38">
+            <span class="array-index" aria-hidden="true">6</span>
+            <span class="array-val">38</span>
+          </div>
+          <div class="array-item" role="listitem" aria-label="Index 7, value 42">
+            <span class="array-index" aria-hidden="true">7</span>
+            <span class="array-val">42</span>
+          </div>
+          <div class="array-item" role="listitem" aria-label="Index 8, value 56">
+            <span class="array-index" aria-hidden="true">8</span>
+            <span class="array-val">56</span>
+          </div>
         </div>
 
         <div class="target-box">
@@ -60,46 +86,43 @@
           <strong>Learning objective</strong>
           <p>
             Explain how Binary Search works, trace
-            the search boundaries and identify the
+            the search boundaries (<code>low</code>, <code>high</code>, <code>mid</code>), and identify the
             target's index.
           </p>
         </div>
       </div>
 
       <div class="rules-card">
-        <h3>Session limits</h3>
+        <h2>Session limits</h2>
         <div><span>Learner turns</span><strong id="turnCount">0 / 3</strong></div>
         <div><span>Hints used</span><strong id="hintCount">0 / 2</strong></div>
         <div><span>Clarifications</span><strong id="clarificationCount">0 / 1</strong></div>
       </div>
     </section>
 
-    <section class="chat-panel">
+    <section class="chat-panel" aria-label="AI Tutor Conversation">
       <div class="chat-header">
-        <div class="avatar">M</div>
-        <div>
-          <h3>Meet your AI Tutor</h3>
-          <p>MENTORA · Here to guide you</p>
-        </div>
-      </div>
-
-      <div id="chatMessages" class="chat-messages" aria-live="polite">
-        <div class="message tutor">
-          <div class="message-name">MENTORA</div>
-          <div class="bubble">
-            Welcome! Let's solve this together.
-
-            You have a sorted array and a target value of 31.
-            Instead of giving you the answer, I'll help you
-            discover the solution yourself.
-
-            Start by explaining how you would approach
-            this problem.
+        <div class="chat-header-info">
+          <div class="avatar" aria-hidden="true">M</div>
+          <div>
+            <h2>Meet your AI Tutor</h2>
+            <p>MENTORA · Here to guide you</p>
           </div>
         </div>
+        <button id="headerNewRun" type="button" class="header-reset-btn" aria-label="Start a new run">
+          New Run <span aria-hidden="true">↻</span>
+        </button>
       </div>
 
-      <div id="summary" class="summary hidden">
+      <div
+        id="chatMessages"
+        class="chat-messages"
+        role="log"
+        aria-live="polite"
+        aria-relevant="additions"
+      ></div>
+
+      <div id="summary" class="summary hidden" role="region" aria-label="Your learning summary">
         <h3>Your learning summary</h3>
         <strong id="understandingLabel"></strong>
         <p id="evidence"></p>
@@ -107,22 +130,27 @@
           <strong>Your next step</strong>
           <p id="nextStep"></p>
         </div>
-        <button id="newRun" class="secondary-btn">Start New Run ↻</button>
+        <button id="newRun" type="button" class="secondary-btn" aria-label="Start a new run">
+          Start New Run <span aria-hidden="true">↻</span>
+        </button>
       </div>
 
       <div class="chat-controls">
+        <label for="userInput" class="sr-only">Your Binary Search reasoning</label>
         <textarea
           id="userInput"
-          placeholder="Explain your thinking here..."
+          placeholder="Trace low, high, mid, values checked, and the final index..."
           rows="3"
+          maxlength="2000"
+          aria-describedby="turnMessage"
         ></textarea>
 
         <div class="control-row">
-          <span id="turnMessage">Your first attempt starts here.</span>
-          <button id="sendBtn">Send ↑</button>
+          <span id="turnMessage" aria-live="polite">Your first attempt starts here.</span>
+          <button id="sendBtn" type="button" aria-label="Send response">Send <span aria-hidden="true">↑</span></button>
         </div>
 
-        <button id="solutionBtn" class="solution-btn">
+        <button id="solutionBtn" type="button" class="solution-btn">
           Show Solution
         </button>
       </div>

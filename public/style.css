@@ -1,4 +1,3 @@
-
 * {
   margin: 0;
   padding: 0;
@@ -6,18 +5,38 @@
 }
 
 body {
-  font-family: Inter, Arial, sans-serif;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
   background: #f5f6fb;
   color: #20243a;
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+button:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #5146b8;
+  outline-offset: 2px;
+}
+
 .topbar {
-  height: 82px;
+  min-height: 82px;
   background: white;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0 7%;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 7%;
   border-bottom: 1px solid #e9eaf0;
 }
 
@@ -37,31 +56,38 @@ body {
   place-items: center;
   font-size: 22px;
   font-weight: bold;
+  flex-shrink: 0;
 }
 
-.brand h2 {
+.brand-name {
+  display: block;
   letter-spacing: 2px;
   font-size: 19px;
+  font-weight: 700;
 }
 
 .brand small {
-  font-size: 9px;
-  color: #85869a;
+  display: block;
+  font-size: 11px;
+  color: #5b5d73;
   letter-spacing: 1px;
 }
 
 .status {
-  font-size: 12px;
-  color: #438b70;
+  font-size: 13px;
+  font-weight: 500;
+  color: #266b52;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .status span {
   display: inline-block;
   width: 8px;
   height: 8px;
-  background: #40b88a;
+  background: #2f9e73;
   border-radius: 50%;
-  margin-right: 5px;
 }
 
 .layout {
@@ -74,9 +100,9 @@ body {
 }
 
 .eyebrow, .card-heading {
-  color: #7775ad;
-  font-size: 11px;
-  letter-spacing: 1.5px;
+  color: #514ea0;
+  font-size: 12px;
+  letter-spacing: 1.4px;
   font-weight: bold;
 }
 
@@ -87,19 +113,19 @@ h1 {
 }
 
 h1 span {
-  color: #6658c8;
+  color: #5146b8;
 }
 
 .description {
-  color: #77798c;
+  color: #57596e;
   line-height: 1.7;
-  font-size: 14px;
+  font-size: 15px;
   margin-bottom: 25px;
 }
 
 .problem-card, .rules-card, .chat-panel {
   background: white;
-  border: 1px solid #e9e9f1;
+  border: 1px solid #e4e5ef;
   border-radius: 18px;
   padding: 25px;
 }
@@ -107,39 +133,63 @@ h1 span {
 .card-heading {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   flex-wrap: wrap;
   gap: 10px;
 }
 
 .difficulty {
   background: #f0efff;
+  color: #463da6;
   padding: 6px 10px;
   border-radius: 20px;
-  font-size: 9px;
+  font-size: 11px;
 }
 
-.problem-card h3 {
-  margin: 25px 0 8px;
+.problem-card h2 {
+  margin: 22px 0 8px;
+  font-size: 20px;
 }
 
 .problem-card p, .objective p {
-  font-size: 13px;
-  color: #77798c;
+  font-size: 14px;
+  color: #57596e;
   line-height: 1.7;
+}
+
+.objective code {
+  background: #f3f2fc;
+  color: #3e3596;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 13px;
 }
 
 .array-box {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 8px;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 6px;
   margin: 22px 0;
 }
 
 .array-item {
   background: #f3f2fc;
-  padding: 12px 3px;
+  padding: 8px 3px 10px;
   text-align: center;
   border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.array-index {
+  font-size: 11px;
+  font-weight: 600;
+  color: #57596e;
+}
+
+.array-val {
   font-weight: bold;
   font-size: 14px;
 }
@@ -147,6 +197,10 @@ h1 span {
 .array-item.target {
   background: #5146b8;
   color: white;
+}
+
+.array-item.target .array-index {
+  color: #e4e1ff;
 }
 
 .target-box {
@@ -159,8 +213,9 @@ h1 span {
 }
 
 .target-box span {
-  font-size: 11px;
-  color: #77798c;
+  font-size: 12px;
+  font-weight: 600;
+  color: #57596e;
 }
 
 .target-box strong {
@@ -173,14 +228,15 @@ h1 span {
 }
 
 .objective strong {
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .rules-card {
   margin-top: 18px;
 }
 
-.rules-card h3 {
+.rules-card h2 {
+  font-size: 18px;
   margin-bottom: 15px;
 }
 
@@ -189,7 +245,7 @@ h1 span {
   justify-content: space-between;
   padding: 10px 0;
   border-bottom: 1px solid #f0f0f4;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .rules-card div:last-child {
@@ -209,21 +265,40 @@ h1 span {
 }
 
 .chat-header {
-  padding: 22px;
+  padding: 20px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 13px;
+  border-bottom: 1px solid #eeeef4;
+}
+
+.chat-header-info {
   display: flex;
   align-items: center;
   gap: 13px;
-  border-bottom: 1px solid #eeeeF4;
 }
 
-.chat-header h3 {
-  font-size: 15px;
+.chat-header h2 {
+  font-size: 16px;
 }
 
 .chat-header p {
-  font-size: 11px;
-  color: #85869a;
-  margin-top: 5px;
+  font-size: 12px;
+  color: #5b5d73;
+  margin-top: 4px;
+}
+
+.header-reset-btn {
+  background: #f0efff;
+  color: #463da6;
+  padding: 8px 14px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.header-reset-btn:hover {
+  background: #e5e3fc;
 }
 
 .chat-messages {
@@ -238,26 +313,76 @@ h1 span {
   margin-bottom: 20px;
 }
 
+.message-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
 .message-name {
   font-size: 11px;
-  color: #7775ad;
-  margin-bottom: 8px;
+  color: #514ea0;
   font-weight: bold;
+}
+
+.message-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.message-badge--hint {
+  background: #ede9fe;
+  color: #463da6;
+}
+
+.message-badge--clarification {
+  background: #e0f2fe;
+  color: #075985;
+}
+
+.message-badge--redirect {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.message-badge--solution,
+.message-badge--summary {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.message-badge--error {
+  background: #fee2e2;
+  color: #991b1b;
 }
 
 .bubble {
   white-space: pre-wrap;
   line-height: 1.7;
-  font-size: 13px;
+  font-size: 14px;
   padding: 15px;
   border-radius: 5px 15px 15px 15px;
   background: #f3f2fc;
+  color: #20243a;
+}
+
+.message.error .bubble {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #7f1d1d;
 }
 
 .message.learner {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
+}
+
+.message.learner .message-meta {
+  justify-content: flex-end;
 }
 
 .message.learner .bubble {
@@ -269,22 +394,22 @@ h1 span {
 
 .chat-controls {
   padding: 18px;
-  border-top: 1px solid #eeeeF4;
+  border-top: 1px solid #eeeef4;
 }
 
 textarea {
   width: 100%;
   resize: vertical;
-  border: 1px solid #e4e3ee;
+  border: 1px solid #d5d4e6;
   border-radius: 10px;
   padding: 13px;
   font-family: inherit;
-  outline: none;
-  font-size: 13px;
+  font-size: 14px;
+  color: #20243a;
 }
 
 textarea:focus {
-  border-color: #7669d3;
+  border-color: #5146b8;
 }
 
 .control-row {
@@ -296,8 +421,8 @@ textarea:focus {
 }
 
 .control-row span {
-  font-size: 10px;
-  color: #85869a;
+  font-size: 12px;
+  color: #5b5d73;
 }
 
 button {
@@ -308,33 +433,40 @@ button {
   padding: 12px 20px;
   cursor: pointer;
   font-weight: bold;
+  font-size: 14px;
 }
 
 button:disabled {
-  opacity: 0.5;
+  opacity: 0.55;
   cursor: not-allowed;
 }
 
 .solution-btn, .secondary-btn {
   margin-top: 12px;
   background: #f0efff;
-  color: #5146b8;
+  color: #463da6;
   width: 100%;
+}
+
+.solution-btn:hover:not(:disabled),
+.secondary-btn:hover:not(:disabled) {
+  background: #e5e3fc;
 }
 
 .summary {
   padding: 20px;
   margin: 0 18px 18px;
   background: #f5f4ff;
+  border: 1px solid #e0ddfc;
   border-radius: 12px;
 }
 
 .summary h3 {
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
 .summary p {
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.6;
   margin-top: 9px;
 }
@@ -347,17 +479,35 @@ button:disabled {
   display: none;
 }
 
-@media(max-width: 800px) {
+@media (max-width: 800px) {
   .layout {
     grid-template-columns: 1fr;
+    margin: 22px auto;
   }
 
   .topbar {
-    padding: 0 20px;
+    padding: 12px 20px;
   }
 
   h1 {
     font-size: 28px;
   }
+
+  .chat-panel {
+    min-height: 420px;
+  }
+
+  .chat-messages {
+    max-height: 360px;
+  }
 }
 
+@media (max-width: 560px) {
+  .array-box {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .chat-header {
+    padding: 16px;
+  }
+}

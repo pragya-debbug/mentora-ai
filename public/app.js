@@ -1,10 +1,11 @@
+
 const chat = document.getElementById("chatMessages");
 const input = document.getElementById("userInput");
 const sendBtn = document.getElementById("sendBtn");
 const solutionBtn = document.getElementById("solutionBtn");
 const newRunBtn = document.getElementById("newRun");
 
-let sessionId = crypto.randomUUID();
+let sessionToken = null;
 let turn = 0;
 let hintsUsed = 0;
 let clarificationsUsed = 0;
@@ -36,12 +37,14 @@ function updateCounters() {
 }
 
 function updateFromResponse(result) {
-  if (result.action === "hint1" || result.action === "hint2") {
-    hintsUsed++;
+  if (result.sessionToken) {
+    sessionToken = result.sessionToken;
   }
 
-  if (result.action === "clarification") {
-    clarificationsUsed++;
+  if (result.stats) {
+    turn = result.stats.turns;
+    hintsUsed = result.stats.hintsUsed;
+    clarificationsUsed = result.stats.clarificationsUsed;
   }
 
   updateCounters();
@@ -83,6 +86,7 @@ async function submitAnswer(message, showSolution = false) {
   if (!showSolution) {
     addMessage(message, "learner");
     input.value = "";
+
     document.getElementById("turnMessage").textContent =
       "MENTORA is thinking...";
   } else {
@@ -96,7 +100,7 @@ async function submitAnswer(message, showSolution = false) {
         "Content-Type": "application/json"
       },
       body: JSON.stringify({
-        sessionId,
+        sessionToken,
         message,
         showSolution
       })
@@ -106,10 +110,6 @@ async function submitAnswer(message, showSolution = false) {
 
     if (!response.ok) {
       throw new Error(result.error || "AI request failed.");
-    }
-
-    if (!showSolution) {
-      turn++;
     }
 
     updateFromResponse(result);
@@ -162,7 +162,7 @@ solutionBtn.addEventListener("click", () => {
 });
 
 newRunBtn.addEventListener("click", () => {
-  sessionId = crypto.randomUUID();
+  sessionToken = null;
 
   turn = 0;
   hintsUsed = 0;
